@@ -77,9 +77,28 @@ should stay **transparent** (like the footer) rather than repainting.
 
 **Rule of thumb:** interactive/sticker elements get hard offset shadows with
 `border-2 border-ink`; photographic content (posters, stills) keeps soft
-shadows and `border-border`.
+shadows and `border-border` **at rest**. Two exceptions:
+
+- A poster card that is hovered or focused "gets picked up": its frame turns
+  `border-ink` with `shadow-offset` (`components/cards/PosterCard.tsx`).
+- Posters sitting on a solid accent surface (the hero deck on its stage) are
+  die-cut stickers: white margin, `border-2 border-ink`, `shadow-offset-sm`.
+  A soft shadow on orange just reads as a smudge.
 
 ---
+
+## panels
+
+Any top-level content panel (chart card, sidebar card, settings section,
+review, season) is `rounded-3xl border-2 border-ink bg-card` with
+`shadow-offset` — `shadow-offset-sm` when many repeat in a list. The quiet
+`border-border` is for things *inside* a panel (rows, toggles, inputs at
+rest) and for locked or empty placeholders (dashed). A page should never be
+a stack of faint-bordered white boxes.
+
+Thumbnails outside `PosterCard` (library shelves, dashboard recents, list
+pages) use the same pick-up hover: `group-hover:border-ink
+group-hover:shadow-offset-sm`.
 
 ## the press mechanic (all solid buttons)
 
@@ -121,6 +140,13 @@ only hand-roll on `<Link>`s styled as buttons.
   `pointer-events-none`.
 - **Poster cards:** framer spring `whileHover={{ y: -6, rotate: ±1.5 }}`,
   image zoom, sticker rating badge.
+- **Chart numerals:** ranked rails (`<MediaRail ranked>`) paint a big
+  `text-sticker` numeral on each poster — accent-soft fill, ink outline, hard
+  drop. Charts only; don't number a rail that isn't actually ordered.
+- **The stage:** a tilted slab of solid accent (`border-2 border-ink
+  shadow-offset-lg`, dashed inner `sticker-border`) behind a hero object, so
+  it has weight instead of floating on the dot grid.
+- **Section "see all":** a small sticker chip, never a bare text link.
 - **Focus states:** inputs sharpen to `border-ink` + `shadow-offset-xs`
   (see navbar search: also widens `w-48 → w-72` on focus).
 
@@ -132,8 +158,19 @@ only hand-roll on `<Link>`s styled as buttons.
   token `animate-spin-slow`).
 - Entrance animation is optional; **interaction feedback is mandatory** —
   everything clickable must visibly react on hover *and* active.
+- **Entrances are CSS, never JS-gated.** The page entrance (`page-in`) and
+  the section scroll-reveal (`reveal`, a view-timeline animation) both live
+  in `globals.css`. Do not put `opacity: 0` in server HTML and lift it from
+  a client effect: the page stays blank until the bundle hydrates.
+- **No `backdrop-blur` on sticky bars.** It repaints every scroll frame and
+  is glassmorphism by another name. Sticky surfaces are solid `bg-background`.
+- **A control that just took effect pops once** (`animate-pop`).
 
 ## charts (dashboard)
+
+Marks are cartoon-outlined: bars get `border-2 border-ink` with a flat accent
+fill on an ink baseline, progress tracks are ink-outlined pills. Hover
+lightens the fill to `accent-soft` and reveals the value.
 
 Single hue only (accent), sequential amber→brown ramp for the heatmap
 (`#ffdfa8 → #f5b97e → #f59e52 → #c96f28`, empty = `#f2ede3`). Direct value
@@ -217,6 +254,18 @@ duration, so no mutation ever looks like a click that did nothing.
 
 Every route that can take a beat also has a `loading.tsx` built from
 `PageSkeleton`.
+
+**Nothing loads before it's needed.** `useNearViewport`
+(`hooks/use-near-viewport.ts`) flips true the first time an element comes
+within ~400px of the viewport — including sideways inside a rail. Poster cards
+use it to hold back the image request and the quick-action hooks, so a page of
+150 posters starts as 150 warm placeholders and fills in as you scroll. Poster
+links don't prefetch on sight either; the title page is prefetched once the
+pointer rests on a card (~140ms), so the click lands warm.
+
+**Back means back.** `SmoothScroll` resets to the top on a fresh navigation
+but leaves scroll alone on back/forward, so returning from a title page lands
+where you left the rail or grid.
 
 ---
 

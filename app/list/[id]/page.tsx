@@ -111,7 +111,7 @@ export default async function PublicListPage({
                 href={`/${item.mediaType}/${item.tmdbId}`}
                 className="group block"
               >
-                <div className="relative aspect-[2/3] overflow-hidden rounded-2xl border border-border bg-border shadow-soft transition-shadow group-hover:shadow-lift">
+                <div className="relative aspect-[2/3] overflow-hidden rounded-2xl border-2 border-border bg-border shadow-soft transition-[border-color,box-shadow] duration-200 group-hover:border-ink group-hover:shadow-offset-sm">
                   {poster && (
                     <Image
                       src={poster}

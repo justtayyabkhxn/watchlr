@@ -93,7 +93,7 @@ export function Reviews({ tmdbId, mediaType }: { tmdbId: number; mediaType: Medi
             e.preventDefault();
             if (content.trim().length >= 3) post.mutate();
           }}
-          className="rounded-3xl border-2 border-border bg-card p-5"
+          className="rounded-3xl border-2 border-ink bg-card shadow-offset-sm p-5"
         >
           <Textarea
             placeholder="What did you think? (Posting again replaces your earlier review.)"
@@ -140,7 +140,7 @@ export function Reviews({ tmdbId, mediaType }: { tmdbId: number; mediaType: Medi
       ) : (
         <ul className="space-y-4">
           {reviews.map((r) => (
-            <li key={r.id} className="rounded-3xl border-2 border-border bg-card p-5">
+            <li key={r.id} className="rounded-3xl border-2 border-ink bg-card shadow-offset-sm p-5">
               <div className="mb-2 flex items-center gap-3">
                 <span className="grid size-9 -rotate-3 place-items-center rounded-full bg-accent-soft text-sm font-black">
                   {r.author.replace(/^@/, "")[0]}

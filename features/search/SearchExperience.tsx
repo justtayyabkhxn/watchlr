@@ -516,7 +516,7 @@ export function SearchExperience() {
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           className="overflow-hidden"
         >
-        <div className="mt-5 grid grid-cols-2 gap-3 rounded-3xl border-2 border-border bg-card p-4 sm:grid-cols-3 sm:gap-4 sm:p-6 lg:grid-cols-6">
+        <div className="mt-5 grid grid-cols-2 gap-3 rounded-3xl border-2 border-ink bg-card shadow-offset p-4 sm:grid-cols-3 sm:gap-4 sm:p-6 lg:grid-cols-6">
           <Select label="Genre" value={filters.genre} onChange={(v) => setFilters({ ...filters, genre: v })}>
             <option value="">Any</option>
             {GENRE_OPTIONS.map(([id, name]) => (

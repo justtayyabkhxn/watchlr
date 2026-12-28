@@ -29,15 +29,15 @@ import { formatRating, tmdbImage } from "@/lib/media";
  */
 
 /* Fan slots, centre-out; index into this array = position in the arc.
-   Cards are w-32 (128px) and neighbours sit 90px apart, so ~70% of every
+   Cards are w-36 (144px) and neighbours sit 88px apart, so ~60% of every
    poster stays visible. If you retune these, keep the gap well above half the
    card width or it stops reading as a fan and starts reading as a pile. */
 const SLOTS = [
-  { x: -178, y: 30, rot: -14, z: 1 },
-  { x: -90, y: 9, rot: -7, z: 2 },
+  { x: -172, y: 32, rot: -14, z: 1 },
+  { x: -88, y: 10, rot: -7, z: 2 },
   { x: 0, y: 0, rot: 0, z: 3 },
-  { x: 90, y: 9, rot: 7, z: 2 },
-  { x: 178, y: 30, rot: 14, z: 1 },
+  { x: 88, y: 10, rot: 7, z: 2 },
+  { x: 172, y: 32, rot: 14, z: 1 },
 ] as const;
 
 export function PosterDeck({ items }: { items: MediaItem[] }) {
@@ -59,7 +59,7 @@ export function PosterDeck({ items }: { items: MediaItem[] }) {
           narrow screens — simpler than recomputing every offset per breakpoint,
           and it keeps the geometry in one place. `scale` is its own CSS
           property in Tailwind v4, so it never fights the cards' `transform`. */}
-      <div className="relative flex h-60 w-full scale-[0.66] items-center justify-center sm:h-80 sm:scale-100">
+      <div className="relative flex h-60 w-full scale-[0.66] items-center justify-center sm:h-96 sm:scale-100">
         {order.map((pickIndex, slot) => {
           const item = picks[pickIndex];
           const pos = SLOTS[slot] ?? SLOTS[SLOTS.length - 1];
@@ -80,9 +80,12 @@ export function PosterDeck({ items }: { items: MediaItem[] }) {
                 }deg) scale(${isHovered ? 1.06 : 1})`,
                 zIndex: isHovered ? 20 : pos.z,
               }}
-              className="absolute w-24 cursor-pointer rounded-2xl transition-transform duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:w-32"
+              className="absolute w-24 cursor-pointer rounded-2xl transition-transform duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:w-36"
             >
-              <span className="relative block overflow-hidden rounded-2xl border-4 border-white shadow-lift">
+              {/* a die-cut sticker: white margin, ink edge, hard shadow — the
+                  deck sits on the accent stage, where a soft photo shadow
+                  just looked like a smudge */}
+              <span className="relative block overflow-hidden rounded-2xl border-2 border-ink bg-white p-1 shadow-offset-sm">
                 <Image
                   src={tmdbImage(item.posterPath, "w342")!}
                   alt=""
@@ -93,7 +96,7 @@ export function PosterDeck({ items }: { items: MediaItem[] }) {
                   // when the hero first painted.
                   priority
                   draggable={false}
-                  className="aspect-[2/3] w-full object-cover"
+                  className="aspect-[2/3] w-full rounded-xl object-cover"
                 />
               </span>
               {/* Only the lifted card shows its score — five badges at once

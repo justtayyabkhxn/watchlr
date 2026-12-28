@@ -32,7 +32,7 @@ const tilts = ["-rotate-2", "rotate-1", "rotate-2", "-rotate-1"];
 
 export function MoodPicker() {
   return (
-    <section className="mx-auto max-w-6xl px-6">
+    <section className="reveal mx-auto max-w-6xl px-6">
       <SectionHeader
         overline="No thinking required"
         title="Pick tonight's mood"

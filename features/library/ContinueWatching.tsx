@@ -190,7 +190,7 @@ export function ContinueWatching() {
         return (
           <div key={`${e.mediaType}-${e.tmdbId}`} className="group/entry relative">
             <Link href={href} prefetch={false}>
-              <div className="relative aspect-[2/3] overflow-hidden rounded-2xl border border-border bg-border shadow-soft transition-shadow group-hover/entry:shadow-lift">
+              <div className="relative aspect-[2/3] overflow-hidden rounded-2xl border-2 border-border bg-border shadow-soft transition-[border-color,box-shadow] duration-200 group-hover/entry:border-ink group-hover/entry:shadow-offset-sm">
                 {poster && (
                   <Image
                     src={poster}
@@ -213,7 +213,7 @@ export function ContinueWatching() {
               type="button"
               onClick={() => remove.mutate(e)}
               aria-label={`Remove ${e.title} from continue watching`}
-              className="absolute -left-2 -top-2 z-10 grid size-8 place-items-center rounded-full border-2 border-border bg-card text-muted opacity-0 shadow-soft transition-all hover:text-ink focus-visible:opacity-100 group-hover/entry:opacity-100"
+              className="absolute -left-2 -top-2 z-10 grid size-8 place-items-center rounded-full border-2 border-ink bg-card text-muted opacity-0 shadow-offset-xs transition-all hover:text-ink focus-visible:opacity-100 group-hover/entry:opacity-100"
             >
               <X className="size-4" strokeWidth={3} />
             </button>

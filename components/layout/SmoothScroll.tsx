@@ -31,9 +31,27 @@ export function SmoothScroll() {
     };
   }, []);
 
-  // Route changes must land at the top instantly — gliding from the previous
-  // page's scroll position reads as broken, not smooth.
+  /* Back and forward are the exception to "land at the top": the browser
+     restores the scroll position the user left, and yanking them to the top
+     of a long rail or result grid loses their place. popstate fires before
+     the route commits, so the flag is always set by the time the effect
+     below runs. */
+  const restoring = useRef(false);
   useEffect(() => {
+    const onPopState = () => {
+      restoring.current = true;
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  // Fresh navigations must land at the top instantly — gliding from the
+  // previous page's scroll position reads as broken, not smooth.
+  useEffect(() => {
+    if (restoring.current) {
+      restoring.current = false;
+      return;
+    }
     lenisRef.current?.scrollTo(0, { immediate: true, force: true });
   }, [pathname]);
 

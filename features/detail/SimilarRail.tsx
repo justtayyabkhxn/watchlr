@@ -35,7 +35,7 @@ export function SimilarRail({
   if (items.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-6xl px-6">
+    <section className="reveal mx-auto max-w-6xl px-6">
       <SectionHeader overline="If you liked this" title="More like it" />
       <Rail label="Similar titles">
         {items.slice(0, 18).map((item) => (

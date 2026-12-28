@@ -44,7 +44,7 @@ export function DetailHero({
 
       <div className="relative mx-auto max-w-6xl px-6 pt-40 sm:pt-56">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-end">
-          <div className="w-44 shrink-0 -rotate-2 overflow-hidden rounded-3xl border-4 border-white shadow-lift sm:w-60">
+          <div className="w-44 shrink-0 -rotate-2 overflow-hidden rounded-3xl border-2 border-ink bg-white p-1.5 shadow-offset transition-transform duration-300 hover:rotate-0 sm:w-60">
             {poster ? (
               <Image
                 src={poster}
@@ -52,18 +52,24 @@ export function DetailHero({
                 width={500}
                 height={750}
                 priority
-                className="aspect-[2/3] object-cover"
+                className="aspect-[2/3] rounded-[1.1rem] object-cover"
               />
             ) : (
-              <div className="grid aspect-[2/3] place-items-center bg-card p-4 text-center font-bold text-muted">
+              <div className="grid aspect-[2/3] place-items-center rounded-[1.1rem] bg-card p-4 text-center font-bold text-muted">
                 {title}
               </div>
             )}
           </div>
 
           <div className="pb-2">
-            {tagline && <p className="overline-track text-accent">{tagline}</p>}
-            <h1 className="text-offset mt-2 text-4xl font-black leading-[1.02] tracking-tight sm:text-6xl">
+            {/* a chip, not bare accent text: the tagline sits over the fading
+                backdrop, where orange on a busy photo was unreadable */}
+            {tagline && (
+              <p className="inline-block -rotate-1 rounded-full border-2 border-ink bg-accent-soft px-3 py-1 text-xs font-black shadow-offset-xs">
+                {tagline}
+              </p>
+            )}
+            <h1 className="text-offset mt-3 text-4xl font-black leading-[1.02] tracking-tight sm:text-6xl">
               {title}
             </h1>
             <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-bold text-muted">

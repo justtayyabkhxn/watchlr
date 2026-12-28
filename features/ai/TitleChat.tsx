@@ -77,7 +77,7 @@ export function TitleChat({
   }
 
   return (
-    <div className="overflow-hidden rounded-3xl border-2 border-border bg-card">
+    <div className="overflow-hidden rounded-3xl border-2 border-ink bg-card shadow-offset">
       <div className="flex items-center gap-2 border-b-2 border-border px-5 py-4">
         <span className="grid size-8 -rotate-6 place-items-center rounded-xl bg-accent-soft">
           <MessageCircle className="size-4" aria-hidden />

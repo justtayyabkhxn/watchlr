@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { BarChart3 } from "lucide-react";
+import { BarChart3, Flame } from "lucide-react";
 import { formatHours, tmdbImage } from "@/lib/media";
 import { CardSkeleton, Skeleton, SkeletonText, StatTileSkeleton } from "@/components/ui/Skeleton";
 import { LoadingMessage } from "@/components/ui/LoadingMessage";
@@ -65,7 +65,7 @@ function currentStreak(daily: DailyPoint[]): number {
 
 function ChartCard({ title, sub, children }: { title: string; sub?: string; children: React.ReactNode }) {
   return (
-    <section className="min-w-0 rounded-3xl border-2 border-border bg-card p-6">
+    <section className="min-w-0 rounded-3xl border-2 border-ink bg-card shadow-offset p-6">
       <h2 className="text-lg font-black">{title}</h2>
       {sub && <p className="mb-4 mt-0.5 text-xs font-bold text-muted">{sub}</p>}
       <div className={sub ? "" : "mt-4"}>{children}</div>
@@ -148,7 +148,10 @@ export function DashboardView() {
                 return (
                   <p className="mt-5 text-xs font-bold text-muted">
                     {streak > 0 && (
-                      <span className="mr-1 text-ink">🔥 {streak}-day streak · </span>
+                      <span className="mr-2 inline-flex -rotate-1 items-center gap-1 rounded-full border-2 border-ink bg-accent-soft px-2 py-0.5 text-ink shadow-offset-xs">
+                        <Flame className="size-3.5" strokeWidth={2.5} aria-hidden />
+                        {streak}-day streak
+                      </span>
                     )}
                     {data.totals.reviews} review{data.totals.reviews === 1 ? "" : "s"} written ·{" "}
                     {data.totals.ratings} rating{data.totals.ratings === 1 ? "" : "s"} given
@@ -165,7 +168,7 @@ export function DashboardView() {
                 return (
                   <li key={i}>
                     <Link href={`/${r.mediaType}/${r.tmdbId}`} prefetch={false} className="group block">
-                      <div className="relative aspect-[2/3] overflow-hidden rounded-2xl border border-border bg-border transition-shadow duration-300 group-hover:shadow-lift">
+                      <div className="relative aspect-[2/3] overflow-hidden rounded-2xl border-2 border-border bg-border transition-[border-color,box-shadow] duration-200 group-hover:border-ink group-hover:shadow-offset-sm">
                         {poster ? (
                           <Image
                             src={poster}

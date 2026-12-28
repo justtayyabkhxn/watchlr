@@ -31,7 +31,7 @@ export function MobileTabBar() {
     <nav
       aria-label="Bottom navigation"
       data-mobile-tabbar
-      className="fixed inset-x-0 bottom-0 z-50 border-t-2 border-ink bg-background/95 pb-[env(safe-area-inset-bottom)] shadow-offset-up backdrop-blur-md md:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 border-t-2 border-ink bg-background pb-[env(safe-area-inset-bottom)] shadow-offset-up md:hidden"
     >
       <div className="mx-auto flex h-16 max-w-md items-stretch justify-between px-3">
         {tabs.slice(0, 2).map((tab) => (

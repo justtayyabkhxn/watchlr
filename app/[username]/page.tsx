@@ -346,7 +346,7 @@ export default async function PublicProfilePage({
               {profile.reviews.map((r) => {
                 const poster = tmdbImage(r.posterPath, "w92");
                 return (
-                  <li key={r.id} className="rounded-3xl border-2 border-border bg-card p-5">
+                  <li key={r.id} className="rounded-3xl border-2 border-ink bg-card shadow-offset-sm p-5">
                     <div className="mb-3 flex items-center gap-3">
                       <Link
                         href={`/${r.mediaType}/${r.tmdbId}`}

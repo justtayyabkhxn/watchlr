@@ -12,8 +12,8 @@ export function CastRail({ cast }: { cast: TmdbCastMember[] }) {
       {members.map((m) => {
         const photo = tmdbImage(m.profile_path, "w185");
         return (
-          <div key={m.id} className="w-28 shrink-0 text-center">
-            <div className="relative mx-auto aspect-square w-24 overflow-hidden rounded-full border-2 border-border bg-border">
+          <div key={m.id} className="group/cast w-28 shrink-0 text-center">
+            <div className="relative mx-auto aspect-square w-24 overflow-hidden rounded-full border-2 border-ink bg-border shadow-offset-xs transition-transform duration-200 group-hover/cast:-translate-y-1 group-hover/cast:-rotate-3">
               {photo ? (
                 <Image src={photo} alt="" fill sizes="96px" draggable={false} className="object-cover" />
               ) : (

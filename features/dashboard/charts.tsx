@@ -64,16 +64,27 @@ export function WeeklyBars({ daily }: { daily: DailyPoint[] }) {
 
   return (
     <div>
-      <div className="flex h-40 items-end gap-[2px]" role="img" aria-label="Watches per week, last 12 weeks">
+      <div className="flex h-44 items-end gap-1.5 border-b-2 border-ink pt-6 sm:gap-2.5" role="img" aria-label="Watches per week, last 12 weeks">
         {weeks.map((w, i) => (
           <div key={i} className="group/bar relative flex h-full flex-1 flex-col justify-end" title={`Week of ${w.label}: ${w.count} watch${w.count === 1 ? "" : "es"}`}>
-            {w.count === max && w.count > 0 && (
-              <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-xs font-black">{w.count}</span>
+            {/* cartoon bars: ink outline, flat accent fill. The tallest wears
+                its number all the time; the rest show theirs on hover. */}
+            {w.count > 0 ? (
+              <div
+                className="relative w-full rounded-t-xl border-2 border-b-0 border-ink bg-accent transition-colors duration-150 group-hover/bar:bg-accent-soft"
+                style={{ height: `${Math.max((w.count / max) * 100, 6)}%` }}
+              >
+                <span
+                  className={`absolute -top-5 left-1/2 -translate-x-1/2 text-xs font-black transition-opacity duration-150 ${
+                    w.count === max ? "" : "opacity-0 group-hover/bar:opacity-100"
+                  }`}
+                >
+                  {w.count}
+                </span>
+              </div>
+            ) : (
+              <div className="mx-auto mb-1.5 size-1.5 rounded-full bg-border" />
             )}
-            <div
-              className="w-full rounded-t-[4px] bg-accent transition-colors group-hover/bar:bg-ink"
-              style={{ height: `${Math.max((w.count / max) * 100, w.count > 0 ? 4 : 2)}%`, backgroundColor: w.count === 0 ? "#f2ede3" : undefined }}
-            />
           </div>
         ))}
       </div>
@@ -100,9 +111,9 @@ export function GenreBars({ genres }: { genres: { name: string; count: number }[
             <span className="font-bold">{g.name}</span>
             <span className="text-xs font-black text-muted">{g.count}</span>
           </div>
-          <div className="h-2.5 overflow-hidden rounded-full bg-[#f2ede3]">
+          <div className="h-4 overflow-hidden rounded-full border-2 border-ink bg-card">
             <div
-              className="h-full rounded-full bg-accent transition-all duration-500 group-hover/genre:bg-ink"
+              className="h-full rounded-full border-r-2 border-ink bg-accent transition-all duration-500 group-hover/genre:bg-accent-soft"
               style={{ width: `${(g.count / max) * 100}%` }}
             />
           </div>

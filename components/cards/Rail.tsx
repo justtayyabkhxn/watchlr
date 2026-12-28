@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, MoveHorizontal } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 /**
  * Horizontally scrollable card rail.
@@ -47,6 +47,17 @@ export function Rail({
   useEffect(() => {
     const m = momentum.current;
     return () => cancelAnimationFrame(m.raf);
+  }, []);
+
+  // A rail short enough to fit has no "end" to scroll to, and scroll events
+  // never fire on it — measure once up front and whenever its width changes.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
   }, []);
 
   const onPointerDown = (e: React.PointerEvent) => {
@@ -125,10 +136,16 @@ export function Rail({
     }
   };
 
+  /* Soft edges on the side that still has cards, so a clipped poster reads
+     as "more this way" instead of a hard cut. Desktop only — on phones the
+     rail already bleeds to the screen edge. */
+  const fade = `linear-gradient(to right, ${atStart ? "#000" : "transparent"}, #000 28px, #000 calc(100% - 28px), ${atEnd ? "#000" : "transparent"})`;
+
   return (
     <div className="group/rail relative">
       <div
         ref={ref}
+        style={{ "--rail-fade": fade } as React.CSSProperties}
         onScroll={update}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -138,7 +155,7 @@ export function Rail({
         role="region"
         aria-label={label}
         tabIndex={0}
-        className={`no-scrollbar -mx-6 flex gap-4 overflow-x-auto overscroll-x-contain px-6 pb-2 pt-1 sm:gap-5 ${
+        className={`no-scrollbar -mx-6 flex gap-4 overflow-x-auto overscroll-x-contain px-6 pb-2 pt-1 sm:gap-5 sm:[mask-image:var(--rail-fade)] ${
           dragging
             ? "cursor-grabbing select-none *:pointer-events-none"
             : "cursor-grab"
@@ -146,10 +163,6 @@ export function Rail({
       >
         {children}
       </div>
-
-      <p className="pointer-events-none absolute -top-9 right-0 hidden items-center gap-1.5 text-[11px] font-black text-muted sm:flex">
-        <MoveHorizontal className="size-3.5" aria-hidden /> drag
-      </p>
 
       <button
         type="button"

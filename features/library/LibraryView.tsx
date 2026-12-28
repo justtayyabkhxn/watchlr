@@ -119,7 +119,7 @@ function StatusGrid({ status }: { status: LibraryStatus }) {
             type="button"
             onClick={() => remove.mutate(e)}
             aria-label={`Remove ${e.title} from library`}
-            className="absolute -left-2 -top-2 z-10 grid size-8 place-items-center rounded-full border-2 border-border bg-card text-muted opacity-0 shadow-soft transition-all hover:text-ink focus-visible:opacity-100 group-hover/entry:opacity-100"
+            className="absolute -left-2 -top-2 z-10 grid size-8 place-items-center rounded-full border-2 border-ink bg-card text-muted opacity-0 shadow-offset-xs transition-all hover:text-ink focus-visible:opacity-100 group-hover/entry:opacity-100"
           >
             <X className="size-4" strokeWidth={3} />
           </button>
@@ -217,7 +217,7 @@ function CollectionsPanel() {
               {c.items.map((item) => (
                 <div key={`${item.mediaType}-${item.tmdbId}`} className="group/item relative w-28 shrink-0">
                   <Link href={`/${item.mediaType}/${item.tmdbId}`} prefetch={false}>
-                    <div className="relative aspect-[2/3] overflow-hidden rounded-2xl border border-border bg-border shadow-soft transition-shadow group-hover/item:shadow-lift">
+                    <div className="relative aspect-[2/3] overflow-hidden rounded-2xl border-2 border-border bg-border shadow-soft transition-[border-color,box-shadow] duration-200 group-hover/item:border-ink group-hover/item:shadow-offset-sm">
                       {item.posterPath && (
                         <Image
                           src={tmdbImage(item.posterPath, "w185")!}
@@ -234,7 +234,7 @@ function CollectionsPanel() {
                     type="button"
                     onClick={() => removeItem.mutate({ id: c.id, tmdbId: item.tmdbId, mediaType: item.mediaType })}
                     aria-label={`Remove ${item.title} from ${c.name}`}
-                    className="absolute -left-1.5 -top-1.5 grid size-6 place-items-center rounded-full border border-border bg-card text-muted opacity-0 shadow-soft transition-all hover:text-ink focus-visible:opacity-100 group-hover/item:opacity-100"
+                    className="absolute -left-1.5 -top-1.5 grid size-6 place-items-center rounded-full border-2 border-ink bg-card text-muted opacity-0 transition-all hover:text-ink focus-visible:opacity-100 group-hover/item:opacity-100"
                   >
                     <X className="size-3" strokeWidth={3} />
                   </button>

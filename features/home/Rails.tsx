@@ -50,17 +50,20 @@ export async function MediaRail({
   kind,
   overline,
   title,
+  ranked = false,
 }: {
   kind: RailKind;
   overline: string;
   title: string;
+  /** Chart-style rail: the first ten get a big sticker numeral. */
+  ranked?: boolean;
 }) {
   let items: MediaItem[];
   try {
     items = await RAIL_KINDS[kind]();
   } catch {
     return (
-      <section className="mx-auto max-w-6xl px-6">
+      <section className="reveal mx-auto max-w-6xl px-6">
         <SectionHeader overline={overline} title={title} />
         <TmdbErrorNote />
       </section>
@@ -68,11 +71,15 @@ export async function MediaRail({
   }
 
   return (
-    <section className="mx-auto max-w-6xl px-6">
+    <section className="reveal mx-auto max-w-6xl px-6">
       <SectionHeader overline={overline} title={title} href="/search" />
       <Rail label={title}>
-        {items.slice(0, 18).map((item) => (
-          <PosterCard key={`${item.mediaType}-${item.id}`} item={item} />
+        {items.slice(0, ranked ? 10 : 18).map((item, i) => (
+          <PosterCard
+            key={`${item.mediaType}-${item.id}`}
+            item={item}
+            rank={ranked ? i + 1 : undefined}
+          />
         ))}
       </Rail>
     </section>
@@ -89,7 +96,7 @@ export async function ContinueWatchingRail() {
 
   if (!session?.user) {
     return (
-      <section className="mx-auto max-w-6xl px-6">
+      <section className="reveal mx-auto max-w-6xl px-6">
         {header}
         <EmptyState
           icon={History}
@@ -165,7 +172,7 @@ export async function ContinueWatchingRail() {
 
   if (items.length === 0) {
     return (
-      <section className="mx-auto max-w-6xl px-6">
+      <section className="reveal mx-auto max-w-6xl px-6">
         {header}
         <EmptyState
           icon={History}
@@ -178,7 +185,7 @@ export async function ContinueWatchingRail() {
   }
 
   return (
-    <section className="mx-auto max-w-6xl px-6">
+    <section className="reveal mx-auto max-w-6xl px-6">
       {header}
       <Rail label="Continue watching">
         {items.map(({ item, href }) => (
@@ -199,7 +206,7 @@ export async function ForYouRail() {
 
   if (!session?.user) {
     return (
-      <section className="mx-auto max-w-6xl px-6">
+      <section className="reveal mx-auto max-w-6xl px-6">
         {header}
         <EmptyState
           icon={Wand2}
@@ -222,7 +229,7 @@ export async function ForYouRail() {
 
   if (seeds.length === 0) {
     return (
-      <section className="mx-auto max-w-6xl px-6">
+      <section className="reveal mx-auto max-w-6xl px-6">
         {header}
         <EmptyState
           icon={Wand2}
@@ -256,7 +263,7 @@ export async function ForYouRail() {
     }
   } catch {
     return (
-      <section className="mx-auto max-w-6xl px-6">
+      <section className="reveal mx-auto max-w-6xl px-6">
         {header}
         <TmdbErrorNote />
       </section>
@@ -266,7 +273,7 @@ export async function ForYouRail() {
   if (items.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-6xl px-6">
+    <section className="reveal mx-auto max-w-6xl px-6">
       {header}
       <Rail label="Recommendations">
         {items.slice(0, 18).map((item) => (

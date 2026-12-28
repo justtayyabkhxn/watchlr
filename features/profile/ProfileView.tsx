@@ -69,7 +69,7 @@ function ToggleRow({
       role="switch"
       aria-checked={on}
       onClick={onChange}
-      className="flex w-full items-center justify-between gap-4 rounded-2xl border-2 border-border p-4 text-left transition-colors hover:bg-surface-hover"
+      className="flex w-full items-center justify-between gap-4 rounded-2xl border-2 border-border p-4 text-left transition-colors hover:border-ink hover:bg-surface-hover"
     >
       <span>
         <span className="block text-sm font-black">{label}</span>
@@ -248,7 +248,7 @@ export function ProfileView() {
       </header>
 
       <div className="space-y-6">
-        <section className="rounded-3xl border-2 border-border bg-card p-6">
+        <section className="rounded-3xl border-2 border-ink bg-card shadow-offset p-6">
           <h2 className="mb-4 text-lg font-black">About you</h2>
           <div className="mb-4 max-w-xs">
             <label className="mb-1.5 block text-sm font-bold" htmlFor="profile-username">
@@ -360,7 +360,7 @@ export function ProfileView() {
           )}
         </section>
 
-        <section className="rounded-3xl border-2 border-border bg-card p-6">
+        <section className="rounded-3xl border-2 border-ink bg-card shadow-offset p-6">
           <h2 className="mb-4 flex items-center gap-2 text-lg font-black">
             <Shield className="size-5 text-accent" aria-hidden /> Privacy
           </h2>
@@ -400,7 +400,7 @@ export function ProfileView() {
           )}
         </section>
 
-        <section className="rounded-3xl border-2 border-border bg-card p-6">
+        <section className="rounded-3xl border-2 border-ink bg-card shadow-offset p-6">
           <h2 className="mb-4 flex items-center gap-2 text-lg font-black">
             <Award className="size-5 text-accent" aria-hidden /> Achievements
           </h2>
@@ -413,12 +413,12 @@ export function ProfileView() {
                   <li
                     key={a.name}
                     className={`flex items-center gap-3 rounded-2xl border-2 p-4 ${
-                      a.earned ? "border-accent bg-surface-hover" : "border-dashed border-border"
+                      a.earned ? "border-ink bg-accent-soft shadow-offset-xs transition-transform duration-200 hover:-translate-y-0.5 hover:-rotate-1" : "border-dashed border-border"
                     }`}
                   >
                     <span
                       className={`grid size-10 shrink-0 -rotate-6 place-items-center rounded-xl text-lg ${
-                        a.earned ? "bg-accent" : "bg-border"
+                        a.earned ? "border-2 border-ink bg-accent" : "bg-border"
                       }`}
                       aria-hidden
                     >
@@ -458,7 +458,7 @@ export function ProfileView() {
           )}
         </section>
 
-        <section className="rounded-3xl border-2 border-border bg-card p-6">
+        <section className="rounded-3xl border-2 border-ink bg-card shadow-offset p-6">
           <h2 className="mb-1 flex items-center gap-2 text-lg font-black">
             <Download className="size-5 text-accent" aria-hidden /> Your data
           </h2>

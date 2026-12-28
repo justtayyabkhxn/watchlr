@@ -35,11 +35,11 @@ export default async function HomePage() {
         </Suspense>
 
         <Suspense fallback={<RailSkeleton />}>
-          <MediaRail kind="trendingMovies" overline="Hot this week" title="Trending movies" />
+          <MediaRail kind="trendingMovies" overline="Hot this week" title="Trending movies" ranked />
         </Suspense>
 
         <Suspense fallback={<RailSkeleton />}>
-          <MediaRail kind="trendingTv" overline="Binge material" title="Trending shows" />
+          <MediaRail kind="trendingTv" overline="Binge material" title="Trending shows" ranked />
         </Suspense>
 
         <Suspense

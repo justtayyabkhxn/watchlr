@@ -28,7 +28,7 @@ export function ConstraintBar({
   const empty = constraints.length === 0;
 
   return (
-    <div className="sticky top-16 z-30 -mx-6 border-b-2 border-border bg-background/95 px-6 py-3 backdrop-blur-md">
+    <div className="sticky top-16 z-30 -mx-6 border-b-2 border-border bg-background px-6 py-3">
       <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-2">
         <span className="overline-track inline-flex items-center gap-1.5 text-muted">
           <SlidersHorizontal className="size-3.5" aria-hidden />

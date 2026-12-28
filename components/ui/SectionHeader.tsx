@@ -27,10 +27,10 @@ export function SectionHeader({
       {href && (
         <Link
           href={href}
-          className="group mb-1 inline-flex shrink-0 items-center gap-1 text-sm font-bold text-muted transition-colors hover:text-ink"
+          className="group mb-1 inline-flex shrink-0 rotate-1 items-center gap-1 rounded-full border-2 border-ink bg-card px-3.5 py-1.5 text-xs font-black shadow-offset-xs transition-all duration-150 hover:-translate-x-px hover:-translate-y-px hover:rotate-0 hover:bg-accent-soft hover:shadow-offset-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
         >
           {hrefLabel}
-          <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </Link>
       )}
     </div>

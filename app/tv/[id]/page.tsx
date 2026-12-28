@@ -206,7 +206,7 @@ export default async function TvPage({
         </div>
 
         <aside className="space-y-8 lg:pt-4">
-          <div className="rounded-3xl border-2 border-border bg-card p-6">
+          <div className="rounded-3xl border-2 border-ink bg-card shadow-offset p-6">
             <h2 className="mb-4 text-lg font-black">Where to watch</h2>
             <WhereToWatch
               tmdbId={show.id}
@@ -214,7 +214,7 @@ export default async function TvPage({
               providers={show["watch/providers"]}
             />
           </div>
-          <div className="rounded-3xl border-2 border-border bg-card p-6">
+          <div className="rounded-3xl border-2 border-ink bg-card shadow-offset p-6">
             <h2 className="mb-4 text-lg font-black">Facts</h2>
             <dl className="space-y-3 text-sm">
               {creator && (

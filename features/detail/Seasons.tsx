@@ -168,7 +168,7 @@ export function Seasons({
   return (
     <div className="space-y-4">
       {signedIn && totalEpisodes > 0 && (
-        <div className="rounded-3xl border-2 border-border bg-card p-5">
+        <div className="rounded-3xl border-2 border-ink bg-card shadow-offset p-5">
           <div className="flex items-baseline justify-between gap-3">
             <p className="text-sm font-black">
               {overallPct === 100 ? "Series complete" : "Your progress"}
@@ -202,7 +202,7 @@ export function Seasons({
           : 0;
 
         return (
-          <div key={season.id} className="overflow-hidden rounded-3xl border-2 border-border bg-card">
+          <div key={season.id} className="overflow-hidden rounded-3xl border-2 border-ink bg-card shadow-offset-sm">
             <button
               type="button"
               onClick={() => setOpen(isOpen ? null : season.season_number)}
