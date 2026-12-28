@@ -14,8 +14,6 @@ import { LoadingMessage } from "@/components/ui/LoadingMessage";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { useLogWatch, type TitlePayload } from "@/features/library/hooks";
 
-// Same providers as the netflix project: 2embed.cc is what its search-result
-// cards load (the reliably working path); vidsrc.su is its deep-link player.
 const SERVERS = [
   {
     id: "2embed",
@@ -30,6 +28,181 @@ const SERVERS = [
     movie: (tmdbId: number) => `https://vidsrc.su/embed/movie/${tmdbId}`,
     tv: (tmdbId: number, season: number, episode: number) =>
       `https://vidsrc.su/embed/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "videasy",
+    label: "VidEasy",
+    movie: (tmdbId: number) => `https://player.videasy.ws/embed/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://player.videasy.ws/embed/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "vidfast",
+    label: "VidFast",
+    movie: (tmdbId: number) => `https://vidfast.pro/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://vidfast.pro/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "vidlink",
+    label: "VidLink",
+    movie: (tmdbId: number) => `https://vidlink.pro/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://vidlink.pro/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "vidnest",
+    label: "VidNest",
+    movie: (tmdbId: number) => `https://vidnest.pro/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://vidnest.pro/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "vidzee",
+    label: "Vidzee",
+    movie: (tmdbId: number) => `https://player.vidzee.wtf/embed/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://player.vidzee.wtf/embed/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "vidbolt",
+    label: "VidBolt",
+    movie: (tmdbId: number) => `https://vidbolt.pro/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://vidbolt.pro/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "vidprime",
+    label: "VidPrime",
+    movie: (tmdbId: number) => `https://vidprime.top/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://vidprime.top/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "vixsrc",
+    label: "VixSrc",
+    movie: (tmdbId: number) => `https://vixsrc.to/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://vixsrc.to/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "vidsrcto",
+    label: "VidSrc",
+    movie: (tmdbId: number) => `https://vidsrc.to/embed/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://vidsrc.to/embed/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "vidcore",
+    label: "VidCore",
+    movie: (tmdbId: number) => `https://vidcore.org/embed/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://vidcore.org/embed/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "vidsrcwtf",
+    label: "VidSrcWTF",
+    movie: (tmdbId: number) => `https://vidsrc.wtf/api/1/movie/?id=${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://vidsrc.wtf/api/1/tv/?id=${tmdbId}&s=${season}&e=${episode}`,
+  },
+  {
+    id: "vidy",
+    label: "Vidy",
+    movie: (tmdbId: number) => `https://www.vidy.st/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://www.vidy.st/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "atlantic",
+    label: "Atlantic",
+    movie: (tmdbId: number) => `https://embed.atlantic.st/embed/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://embed.atlantic.st/embed/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "cinelite",
+    label: "CineLite",
+    movie: (tmdbId: number) => `https://embed.cinelite.st/embed/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://embed.cinelite.st/embed/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "vidup",
+    label: "VidUP",
+    movie: (tmdbId: number) => `https://vidup.to/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://vidup.to/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "vidzen",
+    label: "VidZen",
+    movie: (tmdbId: number) => `https://vidzen.fun/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://vidzen.fun/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "vidgold",
+    label: "VidGold",
+    movie: (tmdbId: number) => `https://vidgold.net/embed/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://vidgold.net/embed/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "zxcstream",
+    label: "ZXCSTREAM",
+    movie: (tmdbId: number) => `https://zxcstream.cc/embed/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://zxcstream.cc/embed/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "vidstuck",
+    label: "VidStuck",
+    movie: (tmdbId: number) => `https://vidstuck.cc/embed/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://vidstuck.cc/embed/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "2embedstream",
+    label: "2embed Stream",
+    movie: (tmdbId: number) => `https://2embed.stream/embed/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://2embed.stream/embed/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "mapple",
+    label: "Mapple",
+    movie: (tmdbId: number) => `https://mappletv.uk/watch/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://mappletv.uk/watch/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "velarium",
+    label: "Velarium",
+    movie: (tmdbId: number) => `https://velarium.cc/en/embed/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://velarium.cc/en/embed/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "vidly",
+    label: "Vidly",
+    movie: (tmdbId: number) => `https://vidly.pro/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://vidly.pro/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "111movies",
+    label: "111Movies",
+    movie: (tmdbId: number) => `https://111movies.net/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://111movies.net/tv/${tmdbId}/${season}/${episode}`,
+  },
+  {
+    id: "0vidads",
+    label: "0VIDADS",
+    movie: (tmdbId: number) => `https://0vidads.top/embed/movie/${tmdbId}`,
+    tv: (tmdbId: number, season: number, episode: number) =>
+      `https://0vidads.top/embed/tv/${tmdbId}/${season}/${episode}`,
   },
 ] as const;
 
