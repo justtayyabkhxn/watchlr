@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 /* One observer for every card on the page. A home page mounts ~150 posters;
    an observer each would be 150 separate intersection computations a frame. */
@@ -16,6 +16,8 @@ const supported =
   typeof window !== "undefined" &&
   "IntersectionObserver" in window &&
   "scrollMargin" in IntersectionObserver.prototype;
+
+const subscribeNever = () => () => {};
 
 function getObserver() {
   if (observer) return observer;
@@ -42,17 +44,23 @@ function getObserver() {
  */
 export function useNearViewport<T extends Element>(eager = false) {
   const ref = useRef<T>(null);
-  const [near, setNear] = useState(eager);
+  const [seen, setSeen] = useState(eager);
+  /* Capability is a fact about the browser, not state — read it through
+     useSyncExternalStore so the server render and hydration both say "hold
+     back", and an unsupported browser flips to "load" right after, without
+     a setState inside an effect. */
+  const unsupported = useSyncExternalStore(
+    subscribeNever,
+    () => !supported,
+    () => false,
+  );
+  const near = seen || unsupported;
 
   useEffect(() => {
     const el = ref.current;
     if (near || !el) return;
-    if (!supported) {
-      setNear(true);
-      return;
-    }
     const io = getObserver();
-    callbacks.set(el, () => setNear(true));
+    callbacks.set(el, () => setSeen(true));
     io.observe(el);
     return () => {
       io.unobserve(el);
