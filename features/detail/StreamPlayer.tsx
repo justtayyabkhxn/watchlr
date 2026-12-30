@@ -1,14 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useQuery } from "@tanstack/react-query";
-import { Lock, MonitorPlay, Play, RectangleHorizontal, X } from "lucide-react";
+import { Check, ChevronDown, Lock, MonitorPlay, Play, RectangleHorizontal, X } from "lucide-react";
 import type { TmdbSeasonDetails, TmdbSeasonSummary } from "@/types/tmdb";
 import { tmdbImage } from "@/lib/media";
+import { Button } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { LoadingMessage } from "@/components/ui/LoadingMessage";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -220,38 +221,187 @@ function nextEpisode(seasons: SeasonLike[], season: number, episode: number) {
   return { season, episode };
 }
 
-function ServerPicker({
-  server,
+type ServerPickerProps = { server: number; onChange: (i: number) => void };
+
+/** Phones: a sticker button that drops a scrollable list. The menu anchors to
+ *  the nearest positioned ancestor, so side-by-side dropdowns each open at the
+ *  full width of their row. */
+function Dropdown({
+  label,
+  options,
+  selected,
   onChange,
 }: {
-  server: number;
+  label: string;
+  options: readonly { id: string | number; label: string; note?: string }[];
+  selected: number;
   onChange: (i: number) => void;
 }) {
+  const listId = useId();
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    // Open on the current option, not the top of a long list.
+    const list = listRef.current;
+    const current = list?.querySelector<HTMLElement>("[aria-pressed=true]");
+    if (list && current) {
+      list.scrollTop = current.offsetTop - (list.clientHeight - current.offsetHeight) / 2;
+    }
+
+    const onClick = (e: MouseEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      triggerRef.current?.focus();
+    };
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
-    <div className="flex items-center gap-3">
-      <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wide text-muted">
-        <MonitorPlay className="size-4" aria-hidden /> Server
-      </span>
-      <div className="inline-flex overflow-hidden rounded-full border-2 border-border bg-card">
-        {SERVERS.map((s, i) => (
-          <button
-            key={s.id}
-            type="button"
-            onClick={() => onChange(i)}
-            aria-pressed={server === i}
-            className={`px-4 py-1.5 text-xs font-black transition-colors ${
-              server === i
-                ? "bg-accent text-ink"
-                : "text-muted hover:bg-surface-hover"
-            }`}
+    <div ref={rootRef} className="min-w-0 flex-1">
+      <button
+        ref={triggerRef}
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls={open ? listId : undefined}
+        aria-label={`${label}: ${options[selected]?.label}`}
+        className="flex h-12 w-full items-center gap-2 rounded-2xl border-2 border-ink bg-accent-soft px-3.5 text-left text-sm font-black shadow-offset-sm transition-all duration-150 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
+      >
+        <span className="min-w-0 flex-1 truncate">{options[selected]?.label}</span>
+        <ChevronDown
+          className={`size-5 shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          aria-hidden
+        />
+      </button>
+
+      {open && (
+        <ul
+          ref={listRef}
+          id={listId}
+          aria-label={label}
+          data-lenis-prevent
+          className="absolute inset-x-0 top-full z-30 mt-2 max-h-72 overflow-y-auto overscroll-contain rounded-2xl border-2 border-ink bg-card p-1.5 shadow-offset"
+        >
+          {options.map((o, i) => (
+            <li key={o.id}>
+              <button
+                type="button"
+                onClick={() => {
+                  onChange(i);
+                  setOpen(false);
+                  triggerRef.current?.focus();
+                }}
+                aria-pressed={selected === i}
+                className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-bold transition-colors ${
+                  selected === i ? "bg-accent font-black" : "hover:bg-surface-hover active:bg-accent-soft"
+                }`}
+              >
+                <span className="min-w-0 flex-1 truncate">{o.label}</span>
+                {o.note && (
+                  <span className={`shrink-0 text-xs ${selected === i ? "" : "text-muted"}`}>
+                    {o.note}
+                  </span>
+                )}
+                {selected === i && <Check className="size-4 shrink-0" aria-hidden />}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+/** Desktop: a printed tv-guide listing beside a "now on" tile. */
+function ServerGuide({ server, onChange }: ServerPickerProps) {
+  return (
+    <div className="hidden gap-5 md:flex">
+      <div className="flex w-40 shrink-0 flex-col justify-between rounded-2xl border-2 border-ink bg-accent-soft p-4">
+        <div>
+          <span className="grid size-10 -rotate-6 place-items-center rounded-xl border-2 border-ink bg-card shadow-offset-xs">
+            <MonitorPlay className="size-5" aria-hidden />
+          </span>
+          <p className="mt-4 text-xs font-bold text-muted">now on</p>
+          <p className="text-2xl font-black leading-tight tracking-tight wrap-anywhere">
+            {SERVERS[server].label}
+          </p>
+        </div>
+        <div>
+          <p className="mb-2 text-xs font-bold text-muted">stream broken?</p>
+          <Button
+            variant="outline"
+            size="sm"
+            className="w-full"
+            onClick={() => onChange((server + 1) % SERVERS.length)}
           >
-            {s.label}
-          </button>
-        ))}
+            Try next
+          </Button>
+        </div>
       </div>
-      <span className="hidden text-[11px] font-bold text-muted sm:inline">
-        Stream broken? Try the other one.
-      </span>
+
+      <ul className="grid min-w-0 flex-1 grid-cols-3 gap-x-3">
+        {SERVERS.map((s, i) => (
+          <li key={s.id} className="min-w-0 border-b-2 border-dashed border-border py-0.5">
+            <button
+              type="button"
+              onClick={() => onChange(i)}
+              aria-pressed={server === i}
+              className={`flex h-8 w-full items-center gap-1.5 rounded-full px-2 text-left text-xs transition-all duration-150 ${
+                server === i
+                  ? "-rotate-1 bg-ink font-black text-white shadow-offset-xs"
+                  : "font-bold hover:translate-x-0.5 hover:bg-accent-soft active:scale-95"
+              }`}
+            >
+              <span className={`w-4 shrink-0 tabular-nums ${server === i ? "text-accent" : "text-muted"}`}>
+                {i + 1}
+              </span>
+              <span className="truncate">{s.label}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** `children` sits beside the server dropdown on phones (the season dropdown). */
+function ServerPicker({
+  children,
+  ...props
+}: ServerPickerProps & { children?: React.ReactNode }) {
+  return (
+    <div role="group" aria-label="Server">
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h3 className="text-lg font-black tracking-tight">Pick a server</h3>
+        <span className="shrink-0 rotate-2 rounded-full border-2 border-ink bg-accent px-3 py-1 text-xs font-black shadow-offset-xs">
+          {SERVERS.length} servers available
+        </span>
+      </div>
+      <div className="relative flex gap-3 md:hidden">
+        <Dropdown
+          label="Server"
+          options={SERVERS}
+          selected={props.server}
+          onChange={props.onChange}
+        />
+        {children}
+      </div>
+      <ServerGuide {...props} />
+      <p className="mt-3 text-xs font-bold text-muted md:hidden">
+        Stream broken? Try another one.
+      </p>
     </div>
   );
 }
@@ -516,7 +666,7 @@ export function MovieStreamPlayer({
       </TheatreSlot>
 
       {signedIn && (
-        <div className="rounded-3xl border-2 border-border bg-card p-4">
+        <div className="rounded-3xl border-2 border-ink bg-card p-4 shadow-offset">
           <ServerPicker
             server={server}
             onChange={(i) => {
@@ -647,6 +797,11 @@ export function TvStreamPlayer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const pickSeason = (n: number) => {
+    setSeason(n);
+    setEpisode(1);
+  };
+
   const current = realSeasons.find((s) => s.season_number === season);
   const episodeCount = current?.episode_count ?? 1;
 
@@ -673,17 +828,28 @@ export function TvStreamPlayer({
       </TheatreSlot>
 
       {signedIn && (
-      <div className="space-y-4 rounded-3xl border-2 border-border bg-card p-4">
+      <div className="space-y-4 rounded-3xl border-2 border-ink bg-card p-4 shadow-offset">
         <ServerPicker
           server={server}
           onChange={(i) => {
             setServer(i);
             setPlaying(true);
           }}
-        />
+        >
+          <Dropdown
+            label="Season"
+            options={realSeasons.map((s) => ({
+              id: s.id,
+              label: s.name,
+              note: `${s.episode_count} eps`,
+            }))}
+            selected={realSeasons.findIndex((s) => s.season_number === season)}
+            onChange={(i) => pickSeason(realSeasons[i].season_number)}
+          />
+        </ServerPicker>
 
-        {/* Season tabs */}
-        <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Seasons">
+        {/* Season tabs — phones get the dropdown above instead */}
+        <div className="hidden gap-2 overflow-x-auto pb-1 md:flex" role="tablist" aria-label="Seasons">
           {realSeasons.map((s) => {
             const selected = s.season_number === season;
             return (
@@ -692,10 +858,7 @@ export function TvStreamPlayer({
                 type="button"
                 role="tab"
                 aria-selected={selected}
-                onClick={() => {
-                  setSeason(s.season_number);
-                  setEpisode(1);
-                }}
+                onClick={() => pickSeason(s.season_number)}
                 className={`shrink-0 rounded-full border-2 px-4 py-1.5 text-xs font-black transition-colors ${
                   selected
                     ? "border-ink bg-ink text-white"
